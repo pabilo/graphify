@@ -2443,6 +2443,9 @@ def dispatch_command(cmd: str) -> None:
             sys.exit(EXIT_AMBIGUOUS)
         if _result == _QUERY_NO_MATCH or _result.startswith("No unique node match for --seed:"):
             sys.exit(EXIT_NOT_FOUND)
+    elif cmd == "nod":
+        from graphify.nod import main as nod_main
+        sys.exit(nod_main(sys.argv[2:]))
     elif cmd == "affected":
         if len(sys.argv) < 3:
             print("Usage: graphify affected \"<node-or-label>\" [--relation R] [--depth N] [--graph path]", file=sys.stderr)

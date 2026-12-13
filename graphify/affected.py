@@ -14,6 +14,7 @@ from graphify.build import edge_lines
 DEFAULT_AFFECTED_RELATIONS = (
     "calls",
     "indirect_call",
+    "nod_wire",
     "references",
     "imports",
     "imports_from",
